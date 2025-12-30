@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>For You ✨</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  height: 100vh;
+  background:
+    radial-gradient(circle at top, rgba(255,255,255,0.08), transparent 40%),
+    linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  color: #fff;
+}
+
+/* subtle noise */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+  opacity: 0.05;
+  pointer-events: none;
+}
+
+.wrapper {
+  width: 100%;
+  max-width: 380px;
+  padding: 24px;
+  animation: fadeUp 2s ease;
+}
+
+.card {
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(22px);
+  border-radius: 26px;
+  padding: 30px 26px;
+  box-shadow:
+    0 20px 60px rgba(0,0,0,0.5),
+    inset 0 0 0 1px rgba(255,255,255,0.08);
+  position: relative;
+}
+
+/* bear */
+.bear {
+  width: 110px;
+  display: block;
+  margin: -10px auto 14px;
+  animation: float 4.5s ease-in-out infinite;
+}
+
+.title {
+  text-align: center;
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  margin-bottom: 14px;
+}
+
+.message {
+  font-size: 0.95rem;
+  line-height: 1.75;
+  opacity: 0.95;
+  min-height: 160px;
+  white-space: pre-line;
+  text-align: center;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 0.78rem;
+  opacity: 0.6;
+}
+
+/* floating sparkles */
+.sparkle {
+  position: absolute;
+  bottom: -20px;
+  font-size: 12px;
+  opacity: 0.6;
+  animation: rise linear forwards;
+}
+
+/* animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes rise {
+  from { transform: translateY(0); opacity: 0.6; }
+  to { transform: translateY(-120vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+  <div class="card">
+
+    <!-- BEAR GIF -->
+    <img
+      class="bear"
+      src="https://media.giphy.com/media/LHZyixOnHwDDy/giphy.gif"
+      alt="cute bear">
+
+    <div class="title">Happy New Year Tasya</div>
+    <div class="message" id="text"></div>
+    <div class="footer">— for Pendek</div>
+
+  </div>
+</div>
+
+<script>
+const message = `
+Selamat Tahun Baru Ya✨
+
+Semoga di tahun yang baru ini,
+Tuhan menuntun setiap langkahmu,
+menguatkan saat lelah,
+dan menghadirkan damai
+di setiap musim hidupmu.
+
+Kalau dunia terasa berat,
+ingat…
+AMSAL 23:18
+
+`;
+
+let i = 0;
+const speed = 32;
+const textEl = document.getElementById("text");
+
+function typeWriter() {
+  if (i < message.length) {
+    textEl.innerHTML += message.charAt(i);
+    i++;
+    setTimeout(typeWriter, speed);
+  }
+}
+
+typeWriter();
+
+/* floating sparkles */
+function createSparkle() {
+  const s = document.createElement("div");
+  s.className = "sparkle";
+  s.innerHTML = Math.random() > 0.5 ? "✦" : "✧";
+  s.style.left = Math.random() * 100 + "vw";
+  s.style.animationDuration = (8 + Math.random() * 5) + "s";
+  document.body.appendChild(s);
+  setTimeout(() => s.remove(), 13000);
+}
+
+setInterval(createSparkle, 700);
+</script>
+
+</body>
+</html>
